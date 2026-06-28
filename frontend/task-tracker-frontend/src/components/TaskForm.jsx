@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Button from "./Button";
 
 const TaskForm = ({ addTask }) => {
   const [title, setTitle] = useState("");
@@ -11,16 +12,19 @@ const TaskForm = ({ addTask }) => {
   };
 
   return (
-    <form className="form" onSubmit={handleSubmit}>
+    <form
+      onSubmit={handleSubmit}
+      style={{ display: "flex", gap: 8, marginBottom: 0 }}
+    >
       <input
         className="input"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         placeholder="Add a new task…"
       />
-      <button className="btn-add" type="submit">
+      <Button type="submit" variant="primary" size="md">
         Add
-      </button>
+      </Button>
     </form>
   );
 };
